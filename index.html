@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An immersive interactive background experience with multiple visual modes including particles, aurora, waves, and cosmic effects.">
+  <title>Interactive Background Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Overlay UI -->
+  <div class="overlay" id="overlay">
+    <header class="hero" id="hero">
+      <h1 class="hero-title" id="heroTitle">Interactive Cosmos</h1>
+      <p class="hero-subtitle" id="heroSubtitle">Move your mouse. Click. Scroll. Watch the universe respond.</p>
+    </header>
+
+    <!-- Mode Switcher -->
+    <nav class="mode-switcher" id="modeSwitcher">
+      <button class="mode-btn active" data-mode="particles" id="btnParticles">
+        <span class="mode-icon">✦</span>
+        <span class="mode-label">Particles</span>
+      </button>
+      <button class="mode-btn" data-mode="aurora" id="btnAurora">
+        <span class="mode-icon">◐</span>
+        <span class="mode-label">Aurora</span>
+      </button>
+      <button class="mode-btn" data-mode="waves" id="btnWaves">
+        <span class="mode-icon">≈</span>
+        <span class="mode-label">Waves</span>
+      </button>
+      <button class="mode-btn" data-mode="cosmic" id="btnCosmic">
+        <span class="mode-icon">⊛</span>
+        <span class="mode-label">Cosmic</span>
+      </button>
+      <button class="mode-btn" data-mode="fireflies" id="btnFireflies">
+        <span class="mode-icon">⁕</span>
+        <span class="mode-label">Fireflies</span>
+      </button>
+    </nav>
+
+    <!-- Controls Panel -->
+    <div class="controls-panel" id="controlsPanel">
+      <button class="toggle-controls" id="toggleControls" aria-label="Toggle Controls">
+        <span>⚙</span>
+      </button>
+      <div class="controls-body" id="controlsBody">
+        <div class="control-group" id="densityGroup">
+          <label for="densitySlider">Density</label>
+          <input type="range" id="densitySlider" min="20" max="400" value="150">
+        </div>
+        <div class="control-group" id="speedGroup">
+          <label for="speedSlider">Speed</label>
+          <input type="range" id="speedSlider" min="1" max="100" value="30">
+        </div>
+        <div class="control-group" id="colorGroup">
+          <label>Color Palette</label>
+          <div class="palette-row" id="paletteRow">
+            <button class="palette-btn active" data-palette="cosmic" id="palCosmic" style="background: linear-gradient(135deg, #6366f1, #ec4899);" aria-label="Cosmic palette"></button>
+            <button class="palette-btn" data-palette="ocean" id="palOcean" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);" aria-label="Ocean palette"></button>
+            <button class="palette-btn" data-palette="sunset" id="palSunset" style="background: linear-gradient(135deg, #f59e0b, #ef4444);" aria-label="Sunset palette"></button>
+            <button class="palette-btn" data-palette="forest" id="palForest" style="background: linear-gradient(135deg, #10b981, #059669);" aria-label="Forest palette"></button>
+            <button class="palette-btn" data-palette="neon" id="palNeon" style="background: linear-gradient(135deg, #a855f7, #06ffa5);" aria-label="Neon palette"></button>
+          </div>
+        </div>
+        <div class="control-group" id="connectGroup">
+          <label class="switch-label">
+            <span>Connect Lines</span>
+            <input type="checkbox" id="connectToggle" checked>
+            <span class="switch-track"></span>
+          </label>
+        </div>
+        <div class="control-group" id="trailGroup">
+          <label class="switch-label">
+            <span>Trails</span>
+            <input type="checkbox" id="trailToggle">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info badge -->
+    <div class="info-badge" id="infoBadge">
+      <span id="fpsCounter">60 FPS</span>
+      <span class="separator">|</span>
+      <span id="particleCount">150 particles</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
